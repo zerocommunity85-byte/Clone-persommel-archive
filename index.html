@@ -27,95 +27,9 @@ main{padding:30px 18px 10px}
 .section-head h2{font-size:16px;letter-spacing:2px;margin:0}
 .section-head span{font-size:11px;color:#999;letter-spacing:1px}
 .tools{max-width:1000px;margin:0 auto 20px;display:flex;gap:12px;align-items:center}
-input{min-width:0;flex:1;padding:14px 15px;background:#101010;border:1px solid #555;color:#fff;font-size:14px;outline:none;border-radius:2px}
-input:focus{border-color:#eee;box-shadow:0 0 0 1px #eee}
+input[type="search"]{min-width:0;flex:1;padding:14px 15px;background:#101010;border:1px solid #555;color:#fff;font-size:14px;outline:none;border-radius:2px}
+input[type="search"]:focus{border-color:#eee;box-shadow:0 0 0 1px #eee}
 .count{white-space:nowrap;color:#aaa;font-size:11px;letter-spacing:1px}
 .grid{max-width:1000px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.person{position:relative;min-width:0;border:1px solid var(--line);background:linear-gradient(145deg,#151515,#0e0e0e);padding:21px 18px 18px;display:flex;flex-direction:column;min-height:190px;transition:border-color .2s,transform .2s}
-.person:hover{border-color:#888;transform:translateY(-2px)}
-.person[data-search="persona ax cl-010"]{grid-column:2;width:100%;justify-self:stretch}
-.record-top{text-align:center;border-bottom:1px solid #303030;padding-bottom:13px;margin-bottom:13px}
-.clonemark{font-size:15px;letter-spacing:5px;font-weight:800;padding-left:5px;color:#f4f4f4}
-.record-code{font-size:10px;letter-spacing:2px;color:#888;margin-top:4px}
-.name{text-align:center;font-size:22px;font-weight:700;letter-spacing:.4px;margin:0 0 15px;overflow-wrap:anywhere}
-.open{margin-top:auto;display:block;text-align:center;text-decoration:none;border:1px solid #777;padding:10px 12px;font-size:11px;letter-spacing:2px;transition:background .2s,color .2s}
-.open:hover{background:#f4f4f4;color:#080808}
-.empty{display:none;max-width:1000px;margin:0 auto;color:#aaa;padding:24px;border:1px dashed #555;text-align:center}
-footer{border-top:1px solid var(--line);margin-top:42px;padding:25px 18px 32px;color:#888;font-size:12px;line-height:2;text-align:center}
-footer strong{color:#ddd;letter-spacing:2px}
-.credit-banner{display:block;width:min(100%,340px);height:auto;margin:14px auto 6px;border:1px solid #444;border-radius:4px;background:#000}
-.social-links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:13px 0 10px}
-.social-links a{display:inline-block;border:1px solid #666;padding:8px 13px;text-decoration:none;color:#eee;font-size:10px;letter-spacing:1.5px}
-.social-links a:hover{background:#eee;color:#080808}
-.footer-mark{font-size:12px;letter-spacing:4px;color:#ccc;margin-bottom:8px}
-@media(min-width:760px){.person{min-height:205px}}
-@media(max-width:380px){.grid{gap:7px}.person{padding:14px 8px;min-height:170px}.clonemark{font-size:11px;letter-spacing:2px;padding-left:2px}.record-code{font-size:8px;letter-spacing:1px}.name{font-size:16px}.open{font-size:8px;letter-spacing:1px;padding:8px 4px}.tools{align-items:stretch;flex-direction:column}.count{text-align:right}}
-</style>
-</head>
-<body>
-<header class="hero">
- <div class="hero-inner">
-  <div class="kicker">INTERNAL REFERENCE · PERSONNEL DATABASE</div>
-  <div class="brand">C.L.O.N.E</div>
-  <h1>PERSONNEL ARCHIVE</h1>
-  <div class="subtitle">CLASSIFIED RECORDS / BLACK &amp; WHITE EDITION</div>
-  <div class="rule"></div>
- </div>
-</header>
-<main>
- <section class="notice" aria-label="Archive information and limitations">
-  <div class="notice-head">ARCHIVE NOTICE / SOURCE &amp; VERIFICATION</div>
-  <p>This database contains only names and information verified by <strong>Hyun Dojo</strong>. It does not include individuals or members added at a later date. The archive may be incomplete and does not constitute an official endorsement by C.L.O.N.E.</p>
-  <span class="update">Archive status: Information is being collected. Further updates will be made as additional details are verified by reliable sources.</span>
- </section>
-
- <div class="section-head">
-  <h2>PERSONNEL DIRECTORY</h2>
-  <span>CONFIRMED RECORDS</span>
- </div>
- <div class="tools">
-  <input id="search" type="search" placeholder="Search by name or personnel ID..." aria-label="Search personnel">
-  <div class="count" id="count">10 RECORDS</div>
- </div>
-
- <section class="grid" id="people">
-  <article class="person" data-search="gen cl-001"><div class="record-top"><div class="clonemark">C.L.O.N.E</div><div class="record-code">RECORD / CL-001</div></div><h3 class="name">Gen</h3><a class="open" href="https://docs.google.com/document/d/1DMHVaib1XXNi8Iqga-zt2biJALAYgMv6NrryAz79iXw/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a></article>
-  <article class="person" data-search="gnova cl-002"><div class="record-top"><div class="clonemark">C.L.O.N.E</div><div class="record-code">RECORD / CL-002</div></div><h3 class="name">Gnova</h3><a class="open" href="https://docs.google.com/document/d/1TF3Q6ELFqXBiLcqXxvNm_pL4kUBLg4cMr0a4QEOPVVM/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a></article>
-  <article class="person" data-search="otar cl-003"><div class="record-top"><div class="clonemark">C.L.O.N.E</div><div class="record-code">RECORD / CL-003</div></div><h3 class="name">Otar</h3><a class="open" href="https://docs.google.com/document/d/1aC-OmJCO9oZkiQvY6T-hPWQqushbfV1Xdp3wynDd8Nw/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a></article>
-  <article class="person" data-search="blad cl-004"><div class="record-top"><div class="clonemark">C.L.O.N.E</div><div class="record-code">RECORD / CL-004</div></div><h3 class="name">Blad</h3><a class="open" href="https://docs.google.com/document/d/1yANfbqhHQpOWjHt_NpUla4v87yrsfSUUYDmW3ZGp7SU/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a></article>
-  <article class="person" data-search="d0wt0 cl-005"><div class="record-top"><div class="clonemark">C.L.O.N.E</div><div class="record-code">RECORD / CL-005</div></div><h3 class="name">D0WT0</h3><a class="open" href="https://docs.google.com/document/d/1uB0YB1Lj2eyyvuMebMQpyuRnrjJ4SmfDbeLUuxpgryw/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a></article>
-  <article class="person" data-search="sha cl-006"><div class="record-top"><div class="clonemark">C.L.O.N.E</div><div class="record-code">RECORD / CL-006</div></div><h3 class="name">Sha</h3><a class="open" href="https://docs.google.com/document/d/1rt_2fQ5oJ4JemnWGuAki02aKzm6ZPeGbvEcpQBxUukQ/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a></article>
-  <article class="person" data-search="z1pp cl-007"><div class="record-top"><div class="clonemark">C.L.O.N.E</div><div class="record-code">RECORD / CL-007</div></div><h3 class="name">Z1PP</h3><a class="open" href="https://docs.google.com/document/d/1F1LUdXFc0tbz9hbwyjZY24aXJiOkmoiZ2Qz32g5gAo4/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a></article>
-  <article class="person" data-search="kyl3 cl-008"><div class="record-top"><div class="clonemark">C.L.O.N.E</div><div class="record-code">RECORD / CL-008</div></div><h3 class="name">KYL3</h3><a class="open" href="https://docs.google.com/document/d/1-5PXZ8EZvf0poiVi2ECJ6LRkQ8z-KZkEwCEk1NnaiuU/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a></article>
-  <article class="person" data-search="enzo cl-009"><div class="record-top"><div class="clonemark">C.L.O.N.E</div><div class="record-code">RECORD / CL-009</div></div><h3 class="name">Enzo</h3><a class="open" href="https://docs.google.com/document/d/1yezDbSscyfy40G9Vr-VN17lvIYNx7k_D8Lcz5nHmGH8/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a></article>
-  <article class="person" data-search="persona ax cl-010"><div class="record-top"><div class="clonemark">C.L.O.N.E</div><div class="record-code">RECORD / CL-010</div></div><h3 class="name">Persona AX</h3><a class="open" href="https://docs.google.com/document/d/1brk9_lBbJrFfiGni19NoQ6U861NlLLkG4iI95Z-6EHc/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a></article>
- </section>
- <div class="empty" id="empty">No matching records found.</div>
-</main>
-<footer>
- <div class="footer-inner">
-  <div class="footer-mark">C.L.O.N.E / ARCHIVE</div>
-  <strong>ARCHIVE CREDITS</strong><br>
-  <img class="credit-banner" src="21142.jpg" alt="ZERO - COMMUNITY (khnhl00266)">
-  <div class="social-links">
-   <a href="https://discord.gg/MPutKa8U" target="_blank" rel="noopener">DISCORD ↗</a>
-   <a href="https://www.facebook.com/share/1Dw22Fdpc8/" target="_blank" rel="noopener">FACEBOOK ↗</a>
-   <a href="https://www.tiktok.com/@zero_1a5" target="_blank" rel="noopener">TIKTOK ↗</a>
-  </div>
-  <span>Independent reference archive · Continuously updated</span>
- </div>
-</footer>
-<script>
-const search=document.getElementById('search');
-const cards=[...document.querySelectorAll('.person')];
-const count=document.getElementById('count');
-const empty=document.getElementById('empty');
-search.addEventListener('input',()=>{
- const q=search.value.trim().toLowerCase();let shown=0;
- cards.forEach(card=>{const match=card.dataset.search.includes(q);card.style.display=match?'flex':'none';if(match)shown++;});
- count.textContent=shown+' / '+cards.length+' RECORDS';
- empty.style.display=shown?'none':'block';
-});
-</script>
-</body>
-</html>
+.person{position:relative;min-width:0;border:1px solid var(--line);background:linear-gradient(145deg,#151515,#0e0e0e);padding:21px 18px 18px;display:
+ 
