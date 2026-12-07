@@ -23,6 +23,12 @@ main{padding:30px 18px 10px}
 .notice-head{font-size:12px;letter-spacing:2px;font-weight:700;color:#fff;margin-bottom:8px}
 .notice p{margin:0;color:#c7c7c7;font-size:14px;line-height:1.9}
 .notice .update{display:block;margin-top:9px;color:#999;font-size:12px}
+.roster{max-width:1000px;margin:0 auto 30px;border:1px solid #383838;background:#101010;padding:18px 20px}
+.roster-heading{font-size:11px;letter-spacing:2px;color:#aaa;text-align:center;margin-bottom:14px}
+.roster-list{list-style:none;counter-reset:person;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 18px;margin:0;padding:0}
+.roster-list li:nth-child(10){grid-column:2}
+.roster-list li{counter-increment:person;display:flex;align-items:center;gap:10px;border-bottom:1px solid #292929;padding:7px 2px;font-size:14px;color:#eee}
+.roster-list li::before{content:counter(person, decimal-leading-zero);font-size:10px;letter-spacing:1px;color:#888;min-width:22px}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;max-width:1000px;margin:0 auto 14px}
 .section-head h2{font-size:16px;letter-spacing:2px;margin:0}
 .section-head span{font-size:11px;color:#999;letter-spacing:1px}
@@ -48,7 +54,7 @@ footer strong{color:#ddd;letter-spacing:2px}
 .social-links a:hover{background:#eee;color:#080808}
 .footer-mark{font-size:12px;letter-spacing:4px;color:#ccc;margin-bottom:8px}
 @media(min-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.person{min-height:205px}}
-@media(max-width:380px){.grid{grid-template-columns:1fr}.tools{align-items:stretch;flex-direction:column}.count{text-align:right}}
+@media(max-width:380px){.grid{grid-template-columns:1fr}.roster-list{grid-template-columns:repeat(3,minmax(0,1fr))}.tools{align-items:stretch;flex-direction:column}.count{text-align:right}}
 </style>
 </head>
 <body>
@@ -68,6 +74,13 @@ footer strong{color:#ddd;letter-spacing:2px}
   <span class="update">สถานะข้อมูล: อยู่ระหว่างการรวบรวมและจะมีการอัปเดตเพิ่มเติมอย่างต่อเนื่อง เมื่อมีข้อมูลที่ได้รับการยืนยันจากแหล่งอ้างอิง</span>
  </section>
 
+ <section class="roster" aria-label="Personnel list">
+  <div class="roster-heading">CONFIRMED PERSONNEL / INDEX</div>
+  <ol class="roster-list">
+   <li>Gen</li><li>Gnova</li><li>Otar</li><li>Blad</li><li>D0WT0</li>
+   <li>Sha</li><li>Z1PP</li><li>KYL3</li><li>Enzo</li><li>Persona AX</li>
+  </ol>
+ </section>
  <div class="section-head">
   <h2>PERSONNEL DIRECTORY</h2>
   <span>CONFIRMED RECORDS</span>
@@ -78,16 +91,16 @@ footer strong{color:#ddd;letter-spacing:2px}
  </div>
 
  <section class="grid" id="people">
-  <article class="person" data-search="blad cl-004"><div class="record-top"><div class="clonemark">C.L.O.N.E.</div><div class="record-code">RECORD / CL-004</div></div><h3 class="name">Blad</h3><a class="open" href="https://docs.google.com/document/d/1yANfbqhHQpOWjHt_NpUla4v87yrsfSUUYDmW3ZGp7SU/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a></article>
-  <article class="person" data-search="dowto cl-005"><div class="record-top"><div class="clonemark">C.L.O.N.E.</div><div class="record-code">RECORD / CL-005</div></div><h3 class="name">DOWTO</h3><a class="open" href="https://docs.google.com/document/d/1uB0YB1Lj2eyyvuMebMQpyuRnrjJ4SmfDbeLUuxpgryw/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a></article>
-  <article class="person" data-search="enzo cl-009"><div class="record-top"><div class="clonemark">C.L.O.N.E.</div><div class="record-code">RECORD / CL-009</div></div><h3 class="name">Enzo</h3><a class="open" href="https://docs.google.com/document/d/1yezDbSscyfy40G9Vr-VN17lvIYNx7k_D8Lcz5nHmGH8/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a></article>
   <article class="person" data-search="gen cl-001"><div class="record-top"><div class="clonemark">C.L.O.N.E.</div><div class="record-code">RECORD / CL-001</div></div><h3 class="name">Gen</h3><a class="open" href="https://docs.google.com/document/d/1DMHVaib1XXNi8Iqga-zt2biJALAYgMv6NrryAz79iXw/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a></article>
   <article class="person" data-search="gnova cl-002"><div class="record-top"><div class="clonemark">C.L.O.N.E.</div><div class="record-code">RECORD / CL-002</div></div><h3 class="name">Gnova</h3><a class="open" href="https://docs.google.com/document/d/1TF3Q6ELFqXBiLcqXxvNm_pL4kUBLg4cMr0a4QEOPVVM/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a></article>
-  <article class="person" data-search="kyl3 cl-008"><div class="record-top"><div class="clonemark">C.L.O.N.E.</div><div class="record-code">RECORD / CL-008</div></div><h3 class="name">KYL3</h3><a class="open" href="https://docs.google.com/document/d/1-5PXZ8EZvf0poiVi2ECJ6LRkQ8z-KZkEwCEk1NnaiuU/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a></article>
   <article class="person" data-search="otar cl-003"><div class="record-top"><div class="clonemark">C.L.O.N.E.</div><div class="record-code">RECORD / CL-003</div></div><h3 class="name">Otar</h3><a class="open" href="https://docs.google.com/document/d/1aC-OmJCO9oZkiQvY6T-hPWQqushbfV1Xdp3wynDd8Nw/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a></article>
-  <article class="person" data-search="persona ax cl-010"><div class="record-top"><div class="clonemark">C.L.O.N.E.</div><div class="record-code">RECORD / CL-010</div></div><h3 class="name">Persona AX</h3><a class="open" href="https://docs.google.com/document/d/1brk9_lBbJrFfiGni19NoQ6U861NlLLkG4iI95Z-6EHc/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a></article>
+  <article class="person" data-search="blad cl-004"><div class="record-top"><div class="clonemark">C.L.O.N.E.</div><div class="record-code">RECORD / CL-004</div></div><h3 class="name">Blad</h3><a class="open" href="https://docs.google.com/document/d/1yANfbqhHQpOWjHt_NpUla4v87yrsfSUUYDmW3ZGp7SU/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a></article>
+  <article class="person" data-search="d0wt0 cl-005"><div class="record-top"><div class="clonemark">C.L.O.N.E.</div><div class="record-code">RECORD / CL-005</div></div><h3 class="name">D0WT0</h3><a class="open" href="https://docs.google.com/document/d/1uB0YB1Lj2eyyvuMebMQpyuRnrjJ4SmfDbeLUuxpgryw/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a></article>
   <article class="person" data-search="sha cl-006"><div class="record-top"><div class="clonemark">C.L.O.N.E.</div><div class="record-code">RECORD / CL-006</div></div><h3 class="name">Sha</h3><a class="open" href="https://docs.google.com/document/d/1rt_2fQ5oJ4JemnWGuAki02aKzm6ZPeGbvEcpQBxUukQ/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a></article>
   <article class="person" data-search="z1pp cl-007"><div class="record-top"><div class="clonemark">C.L.O.N.E.</div><div class="record-code">RECORD / CL-007</div></div><h3 class="name">Z1PP</h3><a class="open" href="https://docs.google.com/document/d/1F1LUdXFc0tbz9hbwyjZY24aXJiOkmoiZ2Qz32g5gAo4/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a></article>
+  <article class="person" data-search="kyl3 cl-008"><div class="record-top"><div class="clonemark">C.L.O.N.E.</div><div class="record-code">RECORD / CL-008</div></div><h3 class="name">KYL3</h3><a class="open" href="https://docs.google.com/document/d/1-5PXZ8EZvf0poiVi2ECJ6LRkQ8z-KZkEwCEk1NnaiuU/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a></article>
+  <article class="person" data-search="enzo cl-009"><div class="record-top"><div class="clonemark">C.L.O.N.E.</div><div class="record-code">RECORD / CL-009</div></div><h3 class="name">Enzo</h3><a class="open" href="https://docs.google.com/document/d/1yezDbSscyfy40G9Vr-VN17lvIYNx7k_D8Lcz5nHmGH8/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a></article>
+  <article class="person" data-search="persona ax cl-010"><div class="record-top"><div class="clonemark">C.L.O.N.E.</div><div class="record-code">RECORD / CL-010</div></div><h3 class="name">Persona AX</h3><a class="open" href="https://docs.google.com/document/d/1brk9_lBbJrFfiGni19NoQ6U861NlLLkG4iI95Z-6EHc/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a></article>
  </section>
  <div class="empty" id="empty">ไม่พบข้อมูลที่ตรงกับคำค้นหา</div>
 </main>
@@ -116,4 +129,4 @@ search.addEventListener('input',()=>{
 });
 </script>
 </body>
-</html>
+</html>                                                                                                                                                                                                  </html>
