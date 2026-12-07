@@ -5,50 +5,425 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090909">
 <title>C.L.O.N.E | Personnel Archive</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet">
+
 <style>
-:root{color-scheme:dark;--bg:#080808;--panel:#111;--panel2:#151515;--line:#343434;--soft:#a8a8a8;--white:#f4f4f4}
+:root{
+ --bg:#080808;
+ --panel:#111;
+ --panel2:#151515;
+ --line:#343434;
+ --soft:#a8a8a8;
+ --white:#f4f4f4;
+}
+
 *{box-sizing:border-box}
+
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif;line-height:1.6}
+
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--white);
+ font-family:Arial,sans-serif;
+ line-height:1.6;
+}
+
 a{color:inherit}
-.hero{padding:54px 20px 42px;text-align:center;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at top,#202020 0%,#0c0c0c 58%,#080808 100%)}
-.hero-inner,.main-inner,.footer-inner{width:min(100%,1040px);margin:auto}
-.kicker{font-size:11px;letter-spacing:4px;color:#aaa;text-transform:uppercase}
-.brand{font-size:clamp(32px,8vw,58px);font-weight:800;letter-spacing:.22em;margin:13px 0 3px;padding-left:.22em}
-.hero h1{font-size:clamp(18px,4vw,27px);letter-spacing:3px;margin:4px auto 7px;font-weight:600;text-align:center;width:100%}
-.subtitle{font-size:12px;color:#aaa;letter-spacing:2px}
-.rule{width:70px;height:2px;background:#eee;margin:24px auto 0}
-main{padding:30px 18px 10px}
-.notice{border:1px solid #505050;background:linear-gradient(135deg,#141414,#0d0d0d);padding:20px 21px;margin:0 auto 28px;max-width:1000px}
-.notice-head{font-size:12px;letter-spacing:2px;font-weight:700;color:#fff;margin-bottom:8px}
-.notice p{margin:0;color:#c7c7c7;font-size:14px;line-height:1.9}
-.notice .update{display:block;margin-top:9px;color:#999;font-size:12px}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;max-width:1000px;margin:0 auto 14px}
-.section-head h2{font-size:16px;letter-spacing:2px;margin:0}
-.section-head span{font-size:11px;color:#999;letter-spacing:1px}
-.tools{max-width:1000px;margin:0 auto 20px;display:flex;gap:12px;align-items:center}
-input{min-width:0;flex:1;padding:14px 15px;background:#101010;border:1px solid #555;color:#fff;font-size:14px;outline:none;border-radius:2px}
-input:focus{border-color:#eee;box-shadow:0 0 0 1px #eee}
-.count{white-space:nowrap;color:#aaa;font-size:11px;letter-spacing:1px}
-.grid{max-width:1000px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.person{position:relative;min-width:0;border:1px solid var(--line);background:linear-gradient(145deg,#151515,#0e0e0e);padding:21px 18px 18px;display:flex;flex-direction:column;min-height:190px;transition:border-color .2s,transform .2s}
-.person:hover{border-color:#888;transform:translateY(-2px)}
-.person[data-search="persona ax cl-010"]{grid-column:2;width:100%;justify-self:stretch}
-.record-top{text-align:center;border-bottom:1px solid #303030;padding-bottom:13px;margin-bottom:13px}
-.clonemark{font-size:15px;letter-spacing:5px;font-weight:800;padding-left:5px;color:#f4f4f4}
-.record-code{font-size:10px;letter-spacing:2px;color:#888;margin-top:4px}
-.name{text-align:center;font-size:22px;font-weight:700;letter-spacing:.4px;margin:0 0 15px;overflow-wrap:anywhere}
-.open{margin-top:auto;display:block;text-align:center;text-decoration:none;border:1px solid #777;padding:10px 12px;font-size:11px;letter-spacing:2px;transition:background .2s,color .2s}
-.open:hover{background:#f4f4f4;color:#080808}
-.empty{display:none;max-width:1000px;margin:0 auto;color:#aaa;padding:24px;border:1px dashed #555;text-align:center}
-footer{border-top:1px solid var(--line);margin-top:42px;padding:25px 18px 32px;color:#888;font-size:12px;line-height:2;text-align:center}
-footer strong{color:#ddd;letter-spacing:2px}
-.social-links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:13px 0 10px}
-.social-links a{display:inline-block;border:1px solid #666;padding:8px 13px;text-decoration:none;color:#eee;font-size:10px;letter-spacing:1.5px}
-.social-links a:hover{background:#eee;color:#080808}
-.footer-mark{font-size:12px;letter-spacing:4px;color:#ccc;margin-bottom:8px}
+
+/* INTRO PAGE */
+
+#intro{
+ position:fixed;
+ inset:0;
+ z-index:1000;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:24px;
+ background:#080808;
+ opacity:1;
+ visibility:visible;
+ transition:opacity .8s ease,visibility .8s ease;
+}
+
+#intro.hidden{
+ opacity:0;
+ visibility:hidden;
+ pointer-events:none;
+}
+
+.intro-inner{
+ width:100%;
+ max-width:600px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+}
+
+.intro-logo{
+ width:min(76vw,360px);
+ height:min(76vw,360px);
+ object-fit:contain;
+ display:block;
+ margin:0 auto 18px;
+}
+
+.intro-brand{
+ color:#f4f4f4;
+ font-family:'Michroma',sans-serif;
+ font-size:clamp(28px,7vw,46px);
+ font-weight:400;
+ letter-spacing:.22em;
+ padding-left:.22em;
+ margin:0 0 12px;
+}
+
+.intro-subtitle{
+ font-family:'Michroma',sans-serif;
+ font-size:11px;
+ color:#aaa;
+ letter-spacing:3px;
+ margin:0 0 42px;
+}
+
+.view-button{
+ font-family:'Michroma',sans-serif;
+ background:transparent;
+ border:1px solid #aaa;
+ color:#f4f4f4;
+ padding:15px 32px;
+ font-size:10px;
+ letter-spacing:3px;
+ cursor:pointer;
+ transition:background .3s,color .3s,border-color .3s;
+}
+
+.view-button:hover{
+ background:#f4f4f4;
+ color:#080808;
+ border-color:#f4f4f4;
+}
+
+/* ARCHIVE TRANSITION */
+
+#archive{
+ opacity:0;
+ visibility:hidden;
+ transition:opacity .8s ease,visibility .8s ease;
+}
+
+#archive.visible{
+ opacity:1;
+ visibility:visible;
+}
+
+/* ORIGINAL ARCHIVE DESIGN */
+
+.hero{
+ padding:54px 20px 42px;
+ text-align:center;
+ border-bottom:1px solid var(--line);
+ background:radial-gradient(ellipse at top,#202020 0%,#0c0c0c 58%,#080808 100%);
+}
+
+.hero-inner,.main-inner,.footer-inner{
+ width:min(100%,1040px);
+ margin:auto;
+}
+
+.kicker{
+ font-size:11px;
+ letter-spacing:4px;
+ color:#aaa;
+ text-transform:uppercase;
+}
+
+.brand{
+ font-size:clamp(32px,8vw,58px);
+ font-weight:800;
+ letter-spacing:.22em;
+ margin:13px 0 3px;
+ padding-left:.22em;
+}
+
+.hero h1{
+ font-size:clamp(18px,4vw,27px);
+ letter-spacing:3px;
+ margin:4px auto 7px;
+ font-weight:600;
+ text-align:center;
+ width:100%;
+}
+
+.subtitle{
+ font-size:12px;
+ color:#aaa;
+ letter-spacing:2px;
+}
+
+.rule{
+ width:70px;
+ height:2px;
+ background:#eee;
+ margin:24px auto 0;
+}
+
+main{
+ padding:30px 18px 10px;
+}
+
+.notice{
+ border:1px solid #505050;
+ background:linear-gradient(135deg,#141414,#0d0d0d);
+ padding:20px 21px;
+ margin:0 auto 28px;
+ max-width:1000px;
+}
+
+.notice-head{
+ font-size:12px;
+ letter-spacing:2px;
+ font-weight:700;
+ color:#fff;
+ margin-bottom:8px;
+}
+
+.notice p{
+ margin:0;
+ color:#c7c7c7;
+ font-size:14px;
+ line-height:1.9;
+}
+
+.notice .update{
+ display:block;
+ margin-top:9px;
+ color:#999;
+ font-size:12px;
+}
+
+.section-head{
+ display:flex;
+ align-items:end;
+ justify-content:space-between;
+ gap:12px;
+ max-width:1000px;
+ margin:0 auto 14px;
+}
+
+.section-head h2{
+ font-size:16px;
+ letter-spacing:2px;
+ margin:0;
+}
+
+.section-head span{
+ font-size:11px;
+ color:#999;
+ letter-spacing:1px;
+}
+
+.tools{
+ max-width:1000px;
+ margin:0 auto 20px;
+ display:flex;
+ gap:12px;
+ align-items:center;
+}
+
+input{
+ min-width:0;
+ flex:1;
+ padding:14px 15px;
+ background:#101010;
+ border:1px solid #555;
+ color:#fff;
+ font-size:14px;
+ outline:none;
+ border-radius:2px;
+}
+
+input:focus{
+ border-color:#eee;
+ box-shadow:0 0 0 1px #eee;
+}
+
+.count{
+ white-space:nowrap;
+ color:#aaa;
+ font-size:11px;
+ letter-spacing:1px;
+}
+
+.grid{
+ max-width:1000px;
+ margin:auto;
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:14px;
+}
+
+.person{
+ position:relative;
+ min-width:0;
+ border:1px solid var(--line);
+ background:linear-gradient(145deg,#151515,#0e0e0e);
+ padding:21px 18px 18px;
+ display:flex;
+ flex-direction:column;
+ min-height:190px;
+ transition:border-color .2s,transform .2s;
+}
+
+.person:hover{
+ border-color:#888;
+ transform:translateY(-2px);
+}
+
+.person[data-search="persona ax cl-010"]{
+ grid-column:2;
+ width:100%;
+ justify-self:stretch;
+}
+
+.record-top{
+ text-align:center;
+ border-bottom:1px solid #303030;
+ padding-bottom:13px;
+ margin-bottom:13px;
+}
+
+.clonemark{
+ font-size:15px;
+ letter-spacing:5px;
+ font-weight:800;
+ padding-left:5px;
+ color:#f4f4f4;
+}
+
+.record-code{
+ font-size:10px;
+ letter-spacing:2px;
+ color:#888;
+ margin-top:4px;
+}
+
+.name{
+ text-align:center;
+ font-size:22px;
+ font-weight:700;
+ letter-spacing:.4px;
+ margin:0 0 15px;
+ overflow-wrap:anywhere;
+}
+
+.open{
+ margin-top:auto;
+ display:block;
+ text-align:center;
+ text-decoration:none;
+ border:1px solid #777;
+ padding:10px 12px;
+ font-size:11px;
+ letter-spacing:2px;
+ transition:background .2s,color .2s;
+}
+
+.open:hover{
+ background:#f4f4f4;
+ color:#080808;
+}
+
+.empty{
+ display:none;
+ max-width:1000px;
+ margin:0 auto;
+ color:#aaa;
+ padding:24px;
+ border:1px dashed #555;
+ text-align:center;
+}
+
+/* BACK TO INTRO */
+
+.back-area{
+ max-width:1000px;
+ margin:35px auto 0;
+ text-align:center;
+}
+
+.back-button{
+ font-family:'Michroma',sans-serif;
+ background:transparent;
+ border:1px solid #666;
+ color:#ddd;
+ padding:12px 24px;
+ font-size:9px;
+ letter-spacing:2px;
+ cursor:pointer;
+ transition:.3s;
+}
+
+.back-button:hover{
+ background:#eee;
+ color:#080808;
+ border-color:#eee;
+}
+
+/* FOOTER */
+
+footer{
+ border-top:1px solid var(--line);
+ margin-top:42px;
+ padding:25px 18px 32px;
+ color:#888;
+ font-size:12px;
+ line-height:2;
+ text-align:center;
+}
+
+footer strong{
+ color:#ddd;
+ letter-spacing:2px;
+}
+
+.social-links{
+ display:flex;
+ justify-content:center;
+ gap:10px;
+ flex-wrap:wrap;
+ margin:13px 0 10px;
+}
+
+.social-links a{
+ display:inline-block;
+ border:1px solid #666;
+ padding:8px 13px;
+ text-decoration:none;
+ color:#eee;
+ font-size:10px;
+ letter-spacing:1.5px;
+}
+
+.social-links a:hover{
+ background:#eee;
+ color:#080808;
+}
+
+.footer-mark{
+ font-size:12px;
+ letter-spacing:4px;
+ color:#ccc;
+ margin-bottom:8px;
+}
 
 /* PROFILE IMAGE */
+
 .profile-image{
  width:120px;
  height:120px;
@@ -60,11 +435,77 @@ footer strong{color:#ddd;letter-spacing:2px}
  background:#111;
 }
 
-@media(min-width:760px){.person{min-height:205px}}
-@media(max-width:380px){.grid{gap:7px}.person{padding:14px 8px;min-height:170px}.clonemark{font-size:11px;letter-spacing:2px;padding-left:2px}.record-code{font-size:8px;letter-spacing:1px}.name{font-size:16px}.open{font-size:8px;letter-spacing:1px;padding:8px 4px}.tools{align-items:stretch;flex-direction:column}.count{text-align:right}}
+/* RESPONSIVE */
+
+@media(min-width:760px){
+ .person{min-height:205px}
+}
+
+@media(max-width:600px){
+ .intro-logo{
+  width:min(76vw,320px);
+  height:min(76vw,320px);
+ }
+}
+
+@media(max-width:380px){
+ .grid{gap:7px}
+ .person{
+  padding:14px 8px;
+  min-height:170px;
+ }
+ .clonemark{
+  font-size:11px;
+  letter-spacing:2px;
+  padding-left:2px;
+ }
+ .record-code{
+  font-size:8px;
+  letter-spacing:1px;
+ }
+ .name{font-size:16px}
+ .open{
+  font-size:8px;
+  letter-spacing:1px;
+  padding:8px 4px;
+ }
+ .tools{
+  align-items:stretch;
+  flex-direction:column;
+ }
+ .count{text-align:right}
+}
 </style>
 </head>
+
 <body>
+
+<!-- INTRO PAGE -->
+
+<section id="intro">
+ <div class="intro-inner">
+
+  <img
+   class="intro-logo"
+   src="https://res.cloudinary.com/j3lxx8er/image/upload/f_auto,q_auto/21148"
+   alt="C.L.O.N.E Logo">
+
+  <h1 class="intro-brand">C.L.O.N.E</h1>
+
+  <p class="intro-subtitle">Personal information</p>
+
+  <button class="view-button" id="enterButton">
+   VIEW INFORMATION
+  </button>
+
+ </div>
+</section>
+
+
+<!-- PERSONNEL ARCHIVE -->
+
+<div id="archive">
+
 <header class="hero">
  <div class="hero-inner">
   <div class="kicker">INTERNAL REFERENCE · PERSONNEL DATABASE</div>
@@ -74,6 +515,7 @@ footer strong{color:#ddd;letter-spacing:2px}
   <div class="rule"></div>
  </div>
 </header>
+
 <main>
  <section class="notice" aria-label="Archive information and limitations">
   <div class="notice-head">ARCHIVE NOTICE / SOURCE &amp; VERIFICATION</div>
@@ -85,31 +527,121 @@ footer strong{color:#ddd;letter-spacing:2px}
   <h2>PERSONNEL DIRECTORY</h2>
   <span>CONFIRMED RECORDS</span>
  </div>
+
  <div class="tools">
   <input id="search" type="search" placeholder="Search by name or personnel ID..." aria-label="Search personnel">
   <div class="count" id="count">10 RECORDS</div>
  </div>
 
  <section class="grid" id="people">
-  <article class="person" data-search="gen cl-001"><div class="record-top"><div class="clonemark">C.L.O.N.E</div><div class="record-code">RECORD / CL-001</div></div><h3 class="name">Gen</h3><a class="open" href="https://docs.google.com/document/d/1DMHVaib1XXNi8Iqga-zt2biJALAYgMv6NrryAz79iXw/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a></article>
-  <article class="person" data-search="gnova cl-002"><div class="record-top"><div class="clonemark">C.L.O.N.E</div><div class="record-code">RECORD / CL-002</div></div><h3 class="name">Gnova</h3><a class="open" href="https://docs.google.com/document/d/1TF3Q6ELFqXBiLcqXxvNm_pL4kUBLg4cMr0a4QEOPVVM/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a></article>
-  <article class="person" data-search="otar cl-003"><div class="record-top"><div class="clonemark">C.L.O.N.E</div><div class="record-code">RECORD / CL-003</div></div><h3 class="name">Otar</h3><a class="open" href="https://docs.google.com/document/d/1aC-OmJCO9oZkiQvY6T-hPWQqushbfV1Xdp3wynDd8Nw/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a></article>
-  <article class="person" data-search="blad cl-004"><div class="record-top"><div class="clonemark">C.L.O.N.E</div><div class="record-code">RECORD / CL-004</div></div><h3 class="name">Blad</h3><a class="open" href="https://docs.google.com/document/d/1yANfbqhHQpOWjHt_NpUla4v87yrsfSUUYDmW3ZGp7SU/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a></article>
-  <article class="person" data-search="d0wt0 cl-005"><div class="record-top"><div class="clonemark">C.L.O.N.E</div><div class="record-code">RECORD / CL-005</div></div><h3 class="name">D0WT0</h3><a class="open" href="https://docs.google.com/document/d/1uB0YB1Lj2eyyvuMebMQpyuRnrjJ4SmfDbeLUuxpgryw/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a></article>
-  <article class="person" data-search="sha cl-006"><div class="record-top"><div class="clonemark">C.L.O.N.E</div><div class="record-code">RECORD / CL-006</div></div><h3 class="name">Sha</h3><a class="open" href="https://docs.google.com/document/d/1rt_2fQ5oJ4JemnWGuAki02aKzm6ZPeGbvEcpQBxUukQ/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a></article>
-  <article class="person" data-search="z1pp cl-007"><div class="record-top"><div class="clonemark">C.L.O.N.E</div><div class="record-code">RECORD / CL-007</div></div><h3 class="name">Z1PP</h3><a class="open" href="https://docs.google.com/document/d/1F1LUdXFc0tbz9hbwyjZY24aXJiOkmoiZ2Qz32g5gAo4/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a></article>
-  <article class="person" data-search="kyl3 cl-008"><div class="record-top"><div class="clonemark">C.L.O.N.E</div><div class="record-code">RECORD / CL-008</div></div><h3 class="name">KYL3</h3><a class="open" href="https://docs.google.com/document/d/1-5PXZ8EZvf0poiVi2ECJ6LRkQ8z-KZkEwCEk1NnaiuU/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a></article>
-  <article class="person" data-search="enzo cl-009"><div class="record-top"><div class="clonemark">C.L.O.N.E</div><div class="record-code">RECORD / CL-009</div></div><h3 class="name">Enzo</h3><a class="open" href="https://docs.google.com/document/d/1yezDbSscyfy40G9Vr-VN17lvIYNx7k_D8Lcz5nHmGH8/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a></article>
-  <article class="person" data-search="persona ax cl-010"><div class="record-top"><div class="clonemark">C.L.O.N.E</div><div class="record-code">RECORD / CL-010</div></div><h3 class="name">Persona AX</h3><a class="open" href="https://docs.google.com/document/d/1brk9_lBbJrFfiGni19NoQ6U861NlLLkG4iI95Z-6EHc/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a></article>
+
+  <article class="person" data-search="gen cl-001">
+   <div class="record-top">
+    <div class="clonemark">C.L.O.N.E</div>
+    <div class="record-code">RECORD / CL-001</div>
+   </div>
+   <h3 class="name">Gen</h3>
+   <a class="open" href="https://docs.google.com/document/d/1DMHVaib1XXNi8Iqga-zt2biJALAYgMv6NrryAz79iXw/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a>
+  </article>
+
+  <article class="person" data-search="gnova cl-002">
+   <div class="record-top">
+    <div class="clonemark">C.L.O.N.E</div>
+    <div class="record-code">RECORD / CL-002</div>
+   </div>
+   <h3 class="name">Gnova</h3>
+   <a class="open" href="https://docs.google.com/document/d/1TF3Q6ELFqXBiLcqXxvNm_pL4kUBLg4cMr0a4QEOPVVM/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a>
+  </article>
+
+  <article class="person" data-search="otar cl-003">
+   <div class="record-top">
+    <div class="clonemark">C.L.O.N.E</div>
+    <div class="record-code">RECORD / CL-003</div>
+   </div>
+   <h3 class="name">Otar</h3>
+   <a class="open" href="https://docs.google.com/document/d/1aC-OmJCO9oZkiQvY6T-hPWQqushbfV1Xdp3wynDd8Nw/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a>
+  </article>
+
+  <article class="person" data-search="blad cl-004">
+   <div class="record-top">
+    <div class="clonemark">C.L.O.N.E</div>
+    <div class="record-code">RECORD / CL-004</div>
+   </div>
+   <h3 class="name">Blad</h3>
+   <a class="open" href="https://docs.google.com/document/d/1yANfbqhHQpOWjHt_NpUla4v87yrsfSUUYDmW3ZGp7SU/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a>
+  </article>
+
+  <article class="person" data-search="d0wt0 cl-005">
+   <div class="record-top">
+    <div class="clonemark">C.L.O.N.E</div>
+    <div class="record-code">RECORD / CL-005</div>
+   </div>
+   <h3 class="name">D0WT0</h3>
+   <a class="open" href="https://docs.google.com/document/d/1uB0YB1Lj2eyyvuMebMQpyuRnrjJ4SmfDbeLUuxpgryw/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a>
+  </article>
+
+  <article class="person" data-search="sha cl-006">
+   <div class="record-top">
+    <div class="clonemark">C.L.O.N.E</div>
+    <div class="record-code">RECORD / CL-006</div>
+   </div>
+   <h3 class="name">Sha</h3>
+   <a class="open" href="https://docs.google.com/document/d/1rt_2fQ5oJ4JemnWGuAki02aKzm6ZPeGbvEcpQBxUukQ/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a>
+  </article>
+
+  <article class="person" data-search="z1pp cl-007">
+   <div class="record-top">
+    <div class="clonemark">C.L.O.N.E</div>
+    <div class="record-code">RECORD / CL-007</div>
+   </div>
+   <h3 class="name">Z1PP</h3>
+   <a class="open" href="https://docs.google.com/document/d/1F1LUdXFc0tbz9hbwyjZY24aXJiOkmoiZ2Qz32g5gAo4/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a>
+  </article>
+
+  <article class="person" data-search="kyl3 cl-008">
+   <div class="record-top">
+    <div class="clonemark">C.L.O.N.E</div>
+    <div class="record-code">RECORD / CL-008</div>
+   </div>
+   <h3 class="name">KYL3</h3>
+   <a class="open" href="https://docs.google.com/document/d/1-5PXZ8EZvf0poiVi2ECJ6LRkQ8z-KZkEwCEk1NnaiuU/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a>
+  </article>
+
+  <article class="person" data-search="enzo cl-009">
+   <div class="record-top">
+    <div class="clonemark">C.L.O.N.E</div>
+    <div class="record-code">RECORD / CL-009</div>
+   </div>
+   <h3 class="name">Enzo</h3>
+   <a class="open" href="https://docs.google.com/document/d/1yezDbSscyfy40G9Vr-VN17lvIYNx7k_D8Lcz5nHmGH8/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a>
+  </article>
+
+  <article class="person" data-search="persona ax cl-010">
+   <div class="record-top">
+    <div class="clonemark">C.L.O.N.E</div>
+    <div class="record-code">RECORD / CL-010</div>
+   </div>
+   <h3 class="name">Persona AX</h3>
+   <a class="open" href="https://docs.google.com/document/d/1brk9_lBbJrFfiGni19NoQ6U861NlLLkG4iI95Z-6EHc/edit" target="_blank" rel="noopener">OPEN PERSONNEL FILE ↗</a>
+  </article>
+
  </section>
+
  <div class="empty" id="empty">No matching records found.</div>
+
+ <div class="back-area">
+  <button class="back-button" id="backButton">
+   BACK TO INTRO
+  </button>
+ </div>
+
 </main>
+
 <footer>
  <div class="footer-inner">
   <div class="footer-mark">C.L.O.N.E / ARCHIVE</div>
   <strong>ARCHIVE CREDITS</strong><br>
 
-  <!-- CLOUDINARY PROFILE IMAGE -->
   <img
    class="profile-image"
    src="https://res.cloudinary.com/j3lxx8er/image/upload/f_auto,q_auto/21143"
@@ -120,20 +652,54 @@ footer strong{color:#ddd;letter-spacing:2px}
    <a href="https://www.facebook.com/share/1Dw22Fdpc8/" target="_blank" rel="noopener">FACEBOOK ↗</a>
    <a href="https://www.tiktok.com/@zero_1a5" target="_blank" rel="noopener">TIKTOK ↗</a>
   </div>
+
   <span>Independent reference archive · Continuously updated</span>
  </div>
 </footer>
+
+</div>
+
 <script>
+/* INTRO NAVIGATION */
+
+const intro = document.getElementById('intro');
+const archive = document.getElementById('archive');
+const enterButton = document.getElementById('enterButton');
+const backButton = document.getElementById('backButton');
+
+enterButton.addEventListener('click',()=>{
+ intro.classList.add('hidden');
+ archive.classList.add('visible');
+ window.scrollTo(0,0);
+});
+
+backButton.addEventListener('click',()=>{
+ archive.classList.remove('visible');
+ intro.classList.remove('hidden');
+ window.scrollTo(0,0);
+});
+
+/* PERSONNEL SEARCH */
+
 const search=document.getElementById('search');
 const cards=[...document.querySelectorAll('.person')];
 const count=document.getElementById('count');
 const empty=document.getElementById('empty');
+
 search.addEventListener('input',()=>{
- const q=search.value.trim().toLowerCase();let shown=0;
- cards.forEach(card=>{const match=card.dataset.search.includes(q);card.style.display=match?'flex':'none';if(match)shown++;});
+ const q=search.value.trim().toLowerCase();
+ let shown=0;
+
+ cards.forEach(card=>{
+  const match=card.dataset.search.includes(q);
+  card.style.display=match?'flex':'none';
+  if(match)shown++;
+ });
+
  count.textContent=shown+' / '+cards.length+' RECORDS';
  empty.style.display=shown?'none':'block';
 });
 </script>
+
 </body>
 </html>
